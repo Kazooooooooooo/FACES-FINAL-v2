@@ -5,6 +5,7 @@ import com.fantasyraces.models.Condition;
 import com.fantasyraces.models.PassiveAbility;
 import com.fantasyraces.models.Race;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.World;
 import java.util.List;
 import org.bukkit.entity.Player;
@@ -17,8 +18,8 @@ import java.util.UUID;
 
 public class ConditionManager {
 
-    private static final int TICK_INTERVAL  = 40;  // evaluate every 2 seconds
-    private static final int EFFECT_DURATION = 60; // potion effect lasts 3s (refreshed every 2s)
+    private static final int TICK_INTERVAL  = 180; // evaluate every 9 seconds
+    private static final int EFFECT_DURATION = 400; // potion effect lasts 20s (refreshed every 9s)
 
     private static final Set<String> COLD_BIOMES = Set.of(
         "FROZEN_OCEAN", "FROZEN_RIVER", "SNOWY_PLAINS", "SNOWY_MOUNTAINS",
@@ -126,7 +127,7 @@ public class ConditionManager {
         if (pet == null) return;
         PotionEffect existing = player.getPotionEffect(pet);
         if (existing != null && existing.getAmplifier() >= ability.getAmplifier()
-                && existing.getDuration() > 20) return;
+                && existing.getDuration() > TICK_INTERVAL) return;
         player.addPotionEffect(new PotionEffect(pet, EFFECT_DURATION, ability.getAmplifier(), true, false, false));
     }
 
@@ -142,7 +143,9 @@ public class ConditionManager {
             case EXTINGUISH -> player.setFireTicks(0);
             case DAMAGE -> {
                 double dmg = condition.getDamageAmount();
-                if (dmg > 0) player.damage(dmg);
+                if (dmg > 0 && player.getGameMode() != GameMode.CREATIVE) {
+                    player.damage(dmg);
+                }
             }
             case NONE -> { }
         }
