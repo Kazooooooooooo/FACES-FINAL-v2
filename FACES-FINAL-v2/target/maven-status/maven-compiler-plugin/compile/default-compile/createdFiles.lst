@@ -1,0 +1,15 @@
+com/fantasyraces/models/Condition$Trigger.class
+com/fantasyraces/managers/ConditionManager.class
+com/fantasyraces/managers/LuckPermsManager.class
+com/fantasyraces/managers/AttributeManager$StatDef.class
+com/fantasyraces/models/Race.class
+com/fantasyraces/models/Condition.class
+com/fantasyraces/managers/AttributeManager.class
+com/fantasyraces/managers/ConditionManager$1.class
+com/fantasyraces/managers/PlayerDataManager.class
+com/fantasyraces/FantasyRaces.class
+com/fantasyraces/commands/RaceCommand.class
+com/fantasyraces/managers/RaceManager.class
+com/fantasyraces/listeners/PlayerListener.class
+com/fantasyraces/models/PassiveAbility.class
+com/fantasyraces/models/Condition$SpecialEffect.class
