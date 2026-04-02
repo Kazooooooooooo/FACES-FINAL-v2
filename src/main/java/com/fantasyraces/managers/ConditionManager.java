@@ -125,9 +125,6 @@ public class ConditionManager {
     private void applyPotionEffect(Player player, PassiveAbility ability) {
         PotionEffectType pet = ability.toBukkitType();
         if (pet == null) return;
-        PotionEffect existing = player.getPotionEffect(pet);
-        if (existing != null && existing.getAmplifier() >= ability.getAmplifier()
-                && existing.getDuration() > TICK_INTERVAL) return;
         player.addPotionEffect(new PotionEffect(pet, EFFECT_DURATION, ability.getAmplifier(), true, false, false));
     }
 
