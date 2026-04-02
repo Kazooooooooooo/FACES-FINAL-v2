@@ -331,13 +331,6 @@ biome-groups:
     - dripstone_caves
     - lush_caves
 
-settings:
-  allow-reselect: true
-  reselect-cooldown: 86400  # 24 hours in seconds (0 to disable)
-  default-race: human        # race assigned on first join (use 'none' to prompt)
-  broadcast-on-select: true  # announce race choice to server?
-  luckperms-sync: true       # enable LuckPerms group syncing?
-
 messages:
   prefix: "&8[&6Races&8] &r"
   selected: "&aYou are now a &e{race}&a!"

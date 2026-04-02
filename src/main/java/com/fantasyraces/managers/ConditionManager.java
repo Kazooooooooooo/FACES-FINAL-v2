@@ -19,7 +19,7 @@ import java.util.UUID;
 public class ConditionManager {
 
     private static final int TICK_INTERVAL  = 180; // evaluate every 9 seconds
-    private static final int EFFECT_DURATION = 400; // potion effect lasts 20s (refreshed every 9s)
+    private static final int EFFECT_DURATION = 500; // potion effect lasts 25s (refreshed every 9s)
 
     private static final Set<String> COLD_BIOMES = Set.of(
         "FROZEN_OCEAN", "FROZEN_RIVER", "SNOWY_PLAINS", "SNOWY_MOUNTAINS",
